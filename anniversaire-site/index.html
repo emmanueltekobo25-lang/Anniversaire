@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CONFIG RAPIDE — modifie ces variables pour personnaliser
+     - Prénom : cherche "LAURA" dans le HTML plus bas
+     - Message : section .letter-body
+     - Photos : tableau `photos` tout en bas dans le <script>
+     ============================================================ */
+
+  :root{
+    --wine: #6d1f3d;
+    --wine-deep: #45102a;
+    --blush: #f7d9e3;
+    --cream: #fff6f0;
+    --gold: #d4a657;
+    --ink: #2b0f1a;
+    --font-display: 'Playfair Display', serif;
+    --font-script: 'Caveat', cursive;
+    --font-body: 'Poppins', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--gold); color: var(--wine-deep); }
+
+  a, button{ font-family: inherit; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 6vh 6vw;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(212,166,87,0.25), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(109,31,61,0.35), transparent 50%),
+      linear-gradient(160deg, var(--wine-deep) 0%, var(--wine) 55%, #8a2c50 100%);
+    color: var(--cream);
+    overflow:hidden;
+  }
+
+  .hero-eyebrow{
+    font-family: var(--font-script);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .hero-title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    line-height: 1.05;
+    max-width: 16ch;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+
+  .hero-title em{
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub{
+    margin-top: 1.4rem;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 300;
+    max-width: 42ch;
+    color: rgba(255,246,240,0.85);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+
+  .scroll-hint{
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,246,240,0.6);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.1s, bob 2.4s ease-in-out infinite 2s;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(18px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(6px); }
+  }
+
+  /* floating hearts in hero */
+  .hearts-field{ position:absolute; inset:0; pointer-events:none; }
+  .hearts-field span{
+    position:absolute;
+    bottom:-10%;
+    font-size: 1.4rem;
+    color: rgba(247,217,227,0.55);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:1; }
+    90%{ opacity:0.8; }
+    100%{ transform: translateY(-115vh) rotate(25deg); opacity:0; }
+  }
+
+  /* ---------- SECTION WRAP ---------- */
+  section{ padding: 7rem 6vw; }
+  .section-inner{ max-width: 1000px; margin: 0 auto; }
+
+  .section-label{
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--wine);
+    display:block;
+    margin-bottom: 0.3rem;
+  }
+  .section-title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 2.5rem;
+    color: var(--wine-deep);
+  }
+
+  /* ---------- SCRAPBOOK / MONTAGE ---------- */
+  .scrapbook{
+    background: var(--cream);
+    position: relative;
+  }
+
+  .polaroid-grid{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.2rem 1.6rem;
+    padding-top: 1rem;
+  }
+
+  .polaroid{
+    background: #fff;
+    padding: 0.9rem 0.9rem 2.4rem;
+    box-shadow: 0 14px 30px -10px rgba(43,15,26,0.35);
+    width: clamp(160px, 22vw, 220px);
+    transform: rotate(var(--r, -3deg));
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    position: relative;
+  }
+  .polaroid:hover{
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 20px 40px -12px rgba(43,15,26,0.45);
+    z-index: 5;
+  }
+  .polaroid img{
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    display:block;
+    background: var(--blush);
+  }
+  .polaroid figcaption{
+    font-family: var(--font-script);
+    font-size: 1.15rem;
+    color: var(--wine);
+    text-align: center;
+    margin-top: 0.7rem;
+  }
+  .polaroid .tape{
+    position:absolute;
+    top:-14px; left:50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 60px; height: 22px;
+    background: rgba(212,166,87,0.55);
+    border: 1px solid rgba(212,166,87,0.7);
+  }
+
+  /* ---------- LETTER ---------- */
+  .letter{
+    background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%);
+  }
+  .letter-card{
+    background: #fffaf6;
+    border-radius: 6px;
+    padding: clamp(2rem, 5vw, 4rem);
+    box-shadow: 0 20px 50px -20px rgba(109,31,61,0.35);
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .letter-card::before{
+    content:"❝";
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--blush);
+    position:absolute;
+    top: -1.2rem; left: 1.5rem;
+  }
+  .letter-body{
+    font-family: var(--font-script);
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .letter-sign{
+    margin-top: 1.6rem;
+    font-family: var(--font-script);
+    font-size: 1.4rem;
+    color: var(--wine);
+    text-align: right;
+  }
+
+  /* ---------- CAKE / SIGNATURE INTERACTION ---------- */
+  .cake-section{
+    background: var(--wine-deep);
+    color: var(--cream);
+    text-align: center;
+  }
+  .cake-section .section-title{ color: var(--cream); }
+  .cake-section .section-label{ color: var(--gold); }
+  .cake-hint{
+    font-size: 0.95rem;
+    color: rgba(255,246,240,0.7);
+    margin-bottom: 2.5rem;
+  }
+
+  .cake-wrap{
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    gap: 1.5rem;
+  }
+
+  .cake{
+    position: relative;
+    width: 220px;
+  }
+  .candles{
+    display:flex;
+    justify-content:center;
+    gap: 16px;
+    margin-bottom: -4px;
+  }
+  .candle{
+    width: 8px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--gold), #b9863a);
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+  }
+  .flame{
+    position:absolute;
+    top:-16px; left:50%;
+    transform: translateX(-50%);
+    width: 12px; height: 18px;
+    background: radial-gradient(circle at 50% 70%, #fff6a8, #ffb43e 60%, #ff6a3d 100%);
+    border-radius: 60% 60% 50% 50%;
+    animation: flicker 0.6s ease-in-out infinite alternate;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  @keyframes flicker{
+    from{ transform: translateX(-50%) scale(1) rotate(-3deg); }
+    to{ transform: translateX(-50%) scale(1.12) rotate(3deg); }
+  }
+  .candle.blown .flame{ opacity:0; transform: translateX(-50%) scale(0.2); }
+  .candle.blown::after{
+    content:"";
+    position:absolute;
+    top:-16px; left:50%;
+    transform: translateX(-50%);
+    width: 3px; height: 10px;
+    background: rgba(255,255,255,0.5);
+    filter: blur(2px);
+    animation: smoke 1s ease-out forwards;
+  }
+  @keyframes smoke{
+    from{ opacity:0.6; transform: translate(-50%,0) scaleY(1); }
+    to{ opacity:0; transform: translate(-50%,-18px) scaleY(2); }
+  }
+
+  .tiers{ display:flex; flex-direction:column; }
+  .tier{
+    background: linear-gradient(180deg, #ffe3ee, #f7b8cf);
+    border: 2px solid #fff;
+    border-radius: 6px;
+    position: relative;
+  }
+  .tier::after{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; height:10px;
+    background: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 20px);
+    opacity:0.6;
+  }
+  .tier.top{ height: 46px; width: 60%; margin: 0 auto; }
+  .tier.mid{ height: 54px; width: 80%; margin: 4px auto 0; }
+  .tier.base{ height: 62px; width: 100%; margin: 4px auto 0; }
+
+  .cake-msg{
+    font-family: var(--font-script);
+    font-size: 1.6rem;
+    color: var(--gold);
+    min-height: 2.4rem;
+  }
+
+  /* confetti burst */
+  .confetti{
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 999;
+  }
+  .confetti i{
+    position:absolute;
+    top:-5%;
+    width: 8px; height: 14px;
+    opacity:0.9;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(540deg); opacity:0.2; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--wine-deep);
+    color: rgba(255,246,240,0.65);
+    text-align:center;
+    padding: 2.4rem 6vw 3rem;
+    font-size: 0.85rem;
+  }
+  footer .heart{ color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hearts-field" id="heartsField"></div>
+  <span class="hero-eyebrow">Un jour spécial, rien que pour toi</span>
+  <h1 class="hero-title">Joyeux Anniversaire, <em>LAURA</em> 🎂</h1>
+  <p class="hero-sub">Une petite page rien que pour te souhaiter le plus merveilleux des anniversaires. Défile pour la suite ✨</p>
+  <span class="scroll-hint">↓ Défile ↓</span>
+</section>
+
+<!-- ============ MONTAGE PHOTO ============ -->
+<section class="scrapbook">
+  <div class="section-inner">
+    <span class="section-label">Quelques souvenirs</span>
+    <h2 class="section-title">Album</h2>
+    <div class="polaroid-grid" id="polaroidGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LETTRE ============ -->
+<section class="letter">
+  <div class="section-inner">
+    <span class="section-label" style="text-align:center; display:block;">Pour toi</span>
+    <h2 class="section-title" style="text-align:center;">Un petit mot</h2>
+    <div class="letter-card">
+      <p class="letter-body">
+        Aujourd'hui c'est ton jour, et je voulais prendre un moment pour te dire à quel point tu comptes.
+        Merci d'être cette amie sur qui je peux toujours compter, qui me fait rire,
+        et qui rend chaque souvenir un peu plus lumineux. J'espère que cette nouvelle année t'apporte tout ce
+        que tu mérites : de la joie, de belles surprises, et encore plein de moments à partager ensemble.
+        <br><br>
+        Joyeux anniversaire 💛
+      </p>
+      <p class="letter-sign">— avec toute mon affection</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GÂTEAU INTERACTIF ============ -->
+<section class="cake-section">
+  <div class="section-inner">
+    <span class="section-label">Fais un vœu</span>
+    <h2 class="section-title">Souffle les bougies</h2>
+    <p class="cake-hint">(clique sur chaque bougie)</p>
+    <div class="cake-wrap">
+      <div class="cake">
+        <div class="candles" id="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="tiers">
+          <div class="tier top"></div>
+          <div class="tier mid"></div>
+          <div class="tier base"></div>
+        </div>
+      </div>
+      <p class="cake-msg" id="cakeMsg"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Fait avec <span class="heart">♥</span> pour toi.
+</footer>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+  /* ================================================================
+     PERSONNALISATION
+     - Remplace "AMIE_PRENOM" dans le HTML au-dessus par le prénom.
+     - Remplace les URLs ci-dessous par tes propres photos
+       (glisse tes fichiers dans un dossier "photos/" et mets
+       les chemins du style "photos/1.jpg").
+     ================================================================ */
+  const photos = [
+    { src: "photos/1.jpg", caption: "Ce jour-là 💕" },
+    { src: "photos/2.jpg", caption: "Joyeux " },
+    { src: "photos/3.jpg", caption: "Anniversaire" },
+    { src: "photos/4.jpg", caption: "HAPPY" },
+    { src: "photos/5.jpg", caption: "BIRTHDAY" },
+    { src: "photos/6.jpg", caption: "TO YOU" }
+  ];
+
+  const grid = document.getElementById('polaroidGrid');
+  photos.forEach((p, i) => {
+    const rot = (i % 2 === 0 ? -1 : 1) * (3 + Math.random() * 5);
+    const fig = document.createElement('figure');
+    fig.className = 'polaroid';
+    fig.style.setProperty('--r', rot + 'deg');
+    fig.innerHTML = `<div class="tape"></div><img src="${p.src}" alt="${p.caption}" loading="lazy"><figcaption>${p.caption}</figcaption>`;
+    grid.appendChild(fig);
+  });
+
+  /* coeurs flottants dans le hero */
+  const field = document.getElementById('heartsField');
+  const heartChars = ['♥','♡'];
+  for(let i=0;i<18;i++){
+    const s = document.createElement('span');
+    s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.fontSize = (0.9 + Math.random()*1.6) + 'rem';
+    s.style.animationDuration = (7 + Math.random()*8) + 's';
+    s.style.animationDelay = (Math.random()*8) + 's';
+    field.appendChild(s);
+  }
+
+  /* bougies interactives */
+  const candles = document.querySelectorAll('.candle');
+  const cakeMsg = document.getElementById('cakeMsg');
+  let blownCount = 0;
+  candles.forEach(c => {
+    c.addEventListener('click', () => {
+      if(c.classList.contains('blown')) return;
+      c.classList.add('blown');
+      blownCount++;
+      if(blownCount === candles.length){
+        cakeMsg.textContent = "Vœu exaucé ✨ Joyeux anniversaire !";
+        burstConfetti();
+      } else {
+        cakeMsg.textContent = "Continue…";
+      }
+    });
+  });
+
+  function burstConfetti(){
+    const holder = document.getElementById('confetti');
+    const colors = ['#d4a657','#f7d9e3','#6d1f3d','#ffffff','#ff8fab'];
+    for(let i=0;i<90;i++){
+      const el = document.createElement('i');
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration = (2.2 + Math.random()*1.8) + 's';
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      holder.appendChild(el);
+      setTimeout(()=> el.remove(), 4200);
+    }
+  }
+</script>
+</body>
+</html>
